@@ -1,0 +1,56 @@
+/* Farheen Khan – Portfolio styles */
+:root{
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+  --bg:#EDF2F4;--surface:#FFFFFF;--ink:#13262B;--muted:#4C6168;--line:#CBD8DC;
+  --brand:#0F4C5C;--brand-ink:#FFFFFF;--accent:#E9A23B;--accent-ink:#13262B;
+  --display:"Bricolage Grotesque","Trebuchet MS",system-ui,sans-serif;
+  --body:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0E1D21;--surface:#162A30;--ink:#E8F0F2;--muted:#9DB3BA;--line:#27414A;
+  --brand:#7CC4D4;--brand-ink:#0E1D21;--accent:#F0B556;--accent-ink:#13262B;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0E1D21;--surface:#162A30;--ink:#E8F0F2;--muted:#9DB3BA;--line:#27414A;
+  --brand:#7CC4D4;--brand-ink:#0E1D21;--accent:#F0B556;--accent-ink:#13262B;color-scheme:dark}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.65 var(--body)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+header.nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+header.nav .wrap{display:flex;justify-content:space-between;align-items:center;height:60px}
+.logo{font:800 1.1rem var(--display);text-decoration:none;color:var(--brand)}
+nav a{margin-left:22px;text-decoration:none;color:var(--muted);font-weight:500;font-size:.95rem}
+nav a:hover{color:var(--ink)}
+.hero{padding:72px 0 64px}
+.hero h1{font:800 clamp(3.2rem,11vw,8rem)/.92 var(--display);letter-spacing:-.035em;margin:0 0 28px;color:var(--brand)}
+.hero p.lead{font-size:clamp(1.15rem,2.4vw,1.5rem);line-height:1.45;max-width:30em;margin:0 0 32px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:13px 24px;border-radius:999px;font-weight:600;text-decoration:none;border:2px solid var(--brand)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.ghost{color:var(--brand)}
+.btn:hover{transform:translateY(-2px)}
+.code{margin-top:56px;background:var(--brand);color:var(--brand-ink);border-radius:14px;padding:22px 26px;font:500 .95rem/1.7 ui-monospace,Menlo,Consolas,monospace;overflow-x:auto;white-space:pre}
+.code .k{color:var(--accent)}
+section{padding:64px 0;border-top:1px solid var(--line)}
+h2{font:700 clamp(1.8rem,4vw,2.6rem)/1.1 var(--display);letter-spacing:-.02em;margin:0 0 28px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+.cols p{margin:0 0 16px;max-width:36em}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:26px}
+.card h3{font:700 1.3rem var(--display);margin:0 0 6px;color:var(--brand)}
+.card p{margin:0 0 16px;color:var(--muted);font-size:.98rem}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.tags li{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:5px 12px;font-size:.92rem;font-weight:500}
+dl{margin:0;display:grid;grid-template-columns:140px 1fr;gap:14px 20px}
+dt{color:var(--muted)}dd{margin:0;font-weight:500}
+.contact{background:var(--brand);color:var(--brand-ink);border-top:0}
+.contact h2{color:var(--brand-ink)}
+.contact a.big{display:block;font:700 clamp(1.3rem,4.5vw,2.6rem)/1.2 var(--display);text-decoration-color:var(--accent);text-underline-offset:6px;word-break:break-all;margin-bottom:12px}
+.contact p{margin:0 0 6px}
+footer{padding:28px 0;color:var(--muted);font-size:.9rem}
+@media(max-width:720px){.cols{grid-template-columns:1fr;gap:8px}nav a{margin-left:14px}dl{grid-template-columns:1fr;gap:2px 0}dd{margin-bottom:14px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn:hover{transform:none}}
+@media print{header.nav{position:static}.btn{display:none}}
